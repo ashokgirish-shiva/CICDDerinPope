@@ -1,14 +1,19 @@
 pipeline {
   agent any
   stages {
+   stage("SCM Checkout"){
+              steps{
+              git 'https://github.com/ashokgirish-shiva/CICDDerinPope.git'
+              }
+          }
     stage('Verify browsers are installed') {
       steps {
-               sh 'firefox --version'
+               bat 'firefox --version'
       }
     }
     stage('Run Tests') {
       steps {
-        sh './mvnw clean test'
+        bat 'mvn clean test'
       }
     }
   }
